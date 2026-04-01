@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="assets/css/fontawesome.min.css">
 </head>
 
-<body class="bg-dark text-white">
+<body class="bg-dark text-white shop-rgb-bg">
     <!-- Header -->
     <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
         <div class="container d-flex justify-content-between align-items-center">
@@ -66,11 +66,11 @@
         </div>
     </nav>
 
-    <!-- Content -->
+    <!-- Content Area with RGB Background -->
     <div class="container py-5">
         <div class="row">
             <div class="col-lg-3" data-aos="fade-right">
-                <h1 class="h2 pb-4 pt-2 text-white font-weight-bold">Collections</h1>
+                <h1 class="h2 pb-4 pt-2 text-white font-weight-bold glitch-title" data-text="Collections">Collections</h1>
                 <ul class="list-unstyled templatemo-accordion">
                     <li class="pb-3"><a class="h3 text-decoration-none shop-filter-btn text-light" href="#" data-filter="all">All Items</a></li>
                     <li class="pb-3"><a class="h3 text-decoration-none shop-filter-btn text-light" href="#" data-filter="apparel">Apparel</a></li>
@@ -79,73 +79,239 @@
                 </ul>
             </div>
 
-            <div class="col-lg-9" data-aos="fade-up">
+            <div class="col-lg-9">
                 <div class="row">
                     <div class="col-md-12">
-                        <h2 id="current-filter-title" class="text-white mb-4 display-6">All Items</h2>
+                        <h2 id="current-filter-title" class="text-white mb-4 display-6 border-bottom border-danger pb-2">All Gear</h2>
                     </div>
                 </div>
                 <div class="row" id="product-grid">
-                    <!-- Products stay the same as before -->
-                    <div class="col-md-4 product-item filter-hardware filter-new filter-best mb-4">
-                        <div class="card h-100 product-wap rounded-0 shadow-lg border-0">
-                            <div class="card rounded-0 overflow-hidden">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/hardware_keyboard_t1_1775083676751.png" style="transition:0.5s;">
-                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                                    <ul class="list-unstyled">
-                                        <li><button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
-                                            data-id="t1-keyboard" data-name="T1 Elite Keyboard" data-price="189.99" data-img="assets/img/hardware_keyboard_t1_1775083676751.png">
-                                            <i class="fas fa-cart-plus"></i></button></li>
-                                    </ul>
+                    
+                    <!-- 1. T1 Elite Keyboard (Hardware) -->
+                    <div class="col-md-4 product-item filter-hardware filter-new filter-best mb-4" data-aos="fade-up">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/hardware_keyboard_t1_1775083676751.png">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="t1-keyboard" data-name="T1 Elite Keyboard" data-price="189.99" data-img="assets/img/hardware_keyboard_t1_1775083676751.png">
+                                        <i class="fas fa-cart-plus"></i></button>
                                 </div>
                             </div>
                             <div class="card-body p-4 text-center">
-                                <span class="hub-news-tag mb-2 d-inline-block">New Arrival</span>
-                                <a href="#" class="h4 text-decoration-none text-white d-block mb-3">T1 Elite Keyboard</a>
+                                <span class="hub-news-tag mb-2 d-inline-block">New</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">T1 Elite Keyboard</a>
                                 <p class="text-success fw-bold h5">$189.99</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-4 product-item filter-apparel filter-best mb-4">
-                        <div class="card h-100 product-wap rounded-0 shadow-lg border-0">
-                            <div class="card rounded-0 overflow-hidden">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/t1_jersey_1775082319455.png">
-                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                                    <ul class="list-unstyled">
-                                        <li><button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
-                                            data-id="t1-jersey" data-name="T1 Worlds Jersey" data-price="89.99" data-img="assets/img/t1_jersey_1775082319455.png">
-                                            <i class="fas fa-cart-plus"></i></button></li>
-                                    </ul>
+                    <!-- 2. T1 Worlds Jersey (Apparel) -->
+                    <div class="col-md-4 product-item filter-apparel filter-best mb-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/t1_jersey_1775082319455.png">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="t1-jersey" data-name="T1 Worlds Jersey" data-price="89.99" data-img="assets/img/t1_jersey_1775082319455.png">
+                                        <i class="fas fa-cart-plus"></i></button>
                                 </div>
                             </div>
                             <div class="card-body p-4 text-center">
-                                <span class="hub-news-tag mb-2 d-inline-block bg-warning text-dark">Bestseller</span>
-                                <a href="#" class="h4 text-decoration-none text-white d-block mb-3">T1 Worlds 2023 Jersey</a>
+                                <span class="hub-news-tag mb-2 d-inline-block bg-warning text-dark">Best</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">T1 Worlds 2023 Jersey</a>
                                 <p class="text-success fw-bold h5">$89.99</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-4 product-item filter-collectibles filter-legacy mb-4">
-                        <div class="card h-100 product-wap rounded-0 shadow-lg border-0">
-                            <div class="card rounded-0 overflow-hidden">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/jett_statue_1775082277949.png">
-                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                                    <ul class="list-unstyled">
-                                        <li><button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
-                                            data-id="jett-statue" data-name="Jett Statue" data-price="249.99" data-img="assets/img/jett_statue_1775082277949.png">
-                                            <i class="fas fa-cart-plus"></i></button></li>
-                                    </ul>
+                    <!-- 3. Jett Statue (Collectibles) -->
+                    <div class="col-md-4 product-item filter-collectibles filter-legacy mb-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/jett_statue_1775082277949.png">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="jett-statue" data-name="Jett Statue" data-price="249.99" data-img="assets/img/jett_statue_1775082277949.png">
+                                        <i class="fas fa-cart-plus"></i></button>
                                 </div>
                             </div>
                             <div class="card-body p-4 text-center">
-                                <span class="hub-news-tag mb-2 d-inline-block bg-secondary">Legacy Collection</span>
-                                <a href="#" class="h4 text-decoration-none text-white d-block mb-3">Jett Unlocked Statue</a>
+                                <span class="hub-news-tag mb-2 d-inline-block bg-secondary">Legacy</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">Jett Unlocked Statue</a>
                                 <p class="text-success fw-bold h5">$249.99</p>
                             </div>
                         </div>
                     </div>
+
+                    <!-- 4. G2 Samurai Hoodie (Apparel) -->
+                    <div class="col-md-4 product-item filter-apparel filter-best mb-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/shop_02.jpg">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="g2-hoodie" data-name="G2 Samurai Hoodie" data-price="65.00" data-img="assets/img/shop_02.jpg">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <span class="hub-news-tag mb-2 d-inline-block bg-warning text-dark">Best</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">G2 Samurai Hoodie</a>
+                                <p class="text-success fw-bold h5">$65.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Gen.G Tiger Cap (Apparel) -->
+                    <div class="col-md-4 product-item filter-apparel filter-new mb-4" data-aos="fade-up" data-aos-delay="400">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/shop_08.jpg">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="geng-cap" data-name="Gen.G Tiger Cap" data-price="29.99" data-img="assets/img/shop_08.jpg">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <span class="hub-news-tag mb-2 d-inline-block">New</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">Gen.G Tiger Cap</a>
+                                <p class="text-success fw-bold h5">$29.99</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Ahri Figurine (Collectibles) -->
+                    <div class="col-md-4 product-item filter-collectibles filter-best mb-4" data-aos="fade-up" data-aos-delay="500">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/ahri_t1_figurine_1775082299969.png">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="ahri-figurine" data-name="Ahri T1" data-price="329.00" data-img="assets/img/ahri_t1_figurine_1775082299969.png">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <span class="hub-news-tag mb-2 d-inline-block bg-warning text-dark">Best</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">Ahri T1 Limited Figurine</a>
+                                <p class="text-success fw-bold h5">$329.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. G2 Pro Mousepad (Hardware) -->
+                    <div class="col-md-4 product-item filter-hardware filter-new mb-4" data-aos="fade-up">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/shop_05.jpg">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="g2-mousepad" data-name="G2 Pro Mousepad" data-price="35.00" data-img="assets/img/shop_05.jpg">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <span class="hub-news-tag mb-2 d-inline-block">New</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">G2 Pro Samurai Mousepad</a>
+                                <p class="text-success fw-bold h5">$35.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Gen.G Pro Kit Jersey (Apparel) -->
+                    <div class="col-md-4 product-item filter-apparel mb-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/shop_03.jpg">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="geng-jersey" data-name="Gen.G Pro Jersey" data-price="75.00" data-img="assets/img/shop_03.jpg">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">Gen.G Official Pro Jersey</a>
+                                <p class="text-success fw-bold h5">$75.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 9. T1 Faker Special Mouse (Hardware) -->
+                    <div class="col-md-4 product-item filter-hardware filter-legacy mb-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/shop_01.jpg">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="faker-mouse" data-name="Faker DeathAdder" data-price="149.00" data-img="assets/img/shop_01.jpg">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <span class="hub-news-tag mb-2 d-inline-block bg-secondary">Legacy</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">Faker Edition DeathAdder</a>
+                                <p class="text-success fw-bold h5">$149.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10. G2 Wireless Headset (Hardware) -->
+                    <div class="col-md-4 product-item filter-hardware mb-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/shop_06.jpg">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="g2-headset" data-name="G2 Pro Headset" data-price="199.99" data-img="assets/img/shop_06.jpg">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">G2 Pro Wireless Headset</a>
+                                <p class="text-success fw-bold h5">$199.99</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 11. Valorant Phoenix Statue (Collectibles) -->
+                    <div class="col-md-4 product-item filter-collectibles mb-4" data-aos="fade-up" data-aos-delay="400">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/valorant_banner_1775082250018.png">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="phoenix-statue" data-name="Phoenix Statue" data-price="249.00" data-img="assets/img/valorant_banner_1775082250018.png">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">Phoenix Fire Statue</a>
+                                <p class="text-success fw-bold h5">$249.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12. T1 Champion Scarf (Apparel) -->
+                    <div class="col-md-4 product-item filter-apparel filter-new mb-4" data-aos="fade-up" data-aos-delay="500">
+                        <div class="card h-100 product-wap rounded shadow-lg border-0">
+                            <div class="card overflow-hidden">
+                                <img class="card-img img-fluid" src="assets/img/category_img_02.jpg">
+                                <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-success text-white add-to-cart-btn btn-lg shadow" 
+                                        data-id="t1-scarf" data-name="Champion Scarf" data-price="35.00" data-img="assets/img/category_img_02.jpg">
+                                        <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <span class="hub-news-tag mb-2 d-inline-block">New</span>
+                                <a href="#" class="h4 text-decoration-none text-white d-block mb-2">T1 Champion Scarf</a>
+                                <p class="text-success fw-bold h5">$35.00</p>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -159,7 +325,9 @@
         function applyFilter(filter) {
             const products = document.querySelectorAll('.product-item');
             const title = document.getElementById('current-filter-title');
-            title.innerText = filter.toUpperCase().replace('ALL', 'ALL ITEMS');
+            
+            title.innerText = filter.toUpperCase().replace('ALL', 'ALL GEAR');
+
             products.forEach(p => {
                 if (filter === 'all' || p.classList.contains('filter-' + filter)) {
                     p.style.display = 'block';
@@ -169,12 +337,14 @@
                 }
             });
         }
+
         document.querySelectorAll('.shop-filter-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 applyFilter(btn.getAttribute('data-filter'));
             });
         });
+
         window.addEventListener('load', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const initialFilter = urlParams.get('filter');
