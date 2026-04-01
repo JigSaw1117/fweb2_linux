@@ -1,3 +1,152 @@
-/*
-Custom Css
-*/
+/* Custom Dark Theme CSS for FWeb2 (Riot Games / T1 / Valorant) */
+
+:root {
+  --bs-dark: #0f1011;
+  --bs-black: #050505;
+  --bs-light: #16181a;
+  --t1-red: #e3002b;
+  --t1-red-hover: #ba0023;
+  --text-muted: #888;
+  --text-light: #e0e0e0;
+}
+
+body {
+  background-color: var(--bs-dark);
+  color: var(--text-light);
+  font-family: 'Roboto', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  color: #fff !important;
+}
+
+/* Navbars */
+.navbar.bg-dark {
+  background-color: var(--bs-black) !important;
+}
+.navbar.shadow {
+  background-color: #1a1c1e !important;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.5) !important;
+}
+.navbar-light .navbar-nav .nav-link {
+  color: #ccc;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+  color: var(--t1-red) !important;
+}
+.navbar-brand.text-success {
+  color: var(--t1-red) !important;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.nav-icon i {
+  color: #ccc !important;
+}
+.nav-icon:hover i {
+  color: var(--t1-red) !important;
+}
+
+/* Typography & Colors */
+.text-success {
+  color: var(--t1-red) !important;
+}
+.bg-success {
+  background-color: var(--t1-red) !important;
+}
+.btn-success {
+  background-color: var(--t1-red);
+  border-color: var(--t1-red);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 0;
+}
+.btn-success:hover {
+  background-color: var(--t1-red-hover);
+  border-color: var(--t1-red-hover);
+}
+.text-muted {
+  color: var(--text-muted) !important;
+}
+.bg-light {
+  background-color: var(--bs-light) !important;
+}
+
+/* Carousel */
+.carousel-inner {
+  background-color: #000;
+}
+.carousel-item img {
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(227, 0, 43, 0.2);
+}
+.carousel-control-prev i, .carousel-control-next i {
+  color: var(--t1-red) !important;
+  font-size: 2rem;
+}
+
+/* Cards */
+.card {
+  background-color: #1a1c1e;
+  border: 1px solid #2a2c2e;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(227, 0, 43, 0.3);
+}
+.card-body {
+  color: var(--text-light);
+}
+.card-body .h2 {
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.card-body .h2:hover {
+  color: var(--t1-red) !important;
+}
+
+/* Images */
+.rounded-circle {
+  border-color: var(--t1-red) !important;
+  border-width: 3px !important;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.rounded-circle:hover {
+  box-shadow: 0 0 20px rgba(227, 0, 43, 0.6);
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer.bg-dark {
+  background-color: var(--bs-black) !important;
+  border-top: 2px solid var(--t1-red);
+}
+footer .border-light {
+  border-color: #333 !important;
+}
+footer .text-light {
+  color: #bbb !important;
+}
+footer a.text-decoration-none:hover {
+  color: var(--t1-red) !important;
+}
+.footer-icons a {
+  border-color: #555 !important;
+  color: #ccc !important;
+}
+.footer-icons a:hover {
+  background-color: var(--t1-red);
+  border-color: var(--t1-red) !important;
+  color: #fff !important;
+}
+.bg-black {
+  background-color: #050505 !important;
+}
