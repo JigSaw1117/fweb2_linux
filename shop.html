@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>FWeb2 - Esports Shop Listing</title>
+    <title>FWeb2 - Esports Shop</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -26,14 +26,11 @@
                 <div>
                     <i class="fa fa-envelope mx-2"></i>
                     <a class="navbar-sm-brand text-light text-decoration-none" href="mailto:support@fweb2.com">support@fweb2.com</a>
-                    <i class="fa fa-phone mx-2"></i>
-                    <a class="navbar-sm-brand text-light text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
                 </div>
                 <div>
-                    <a class="text-light" href="#" target="_blank" rel="sponsored"><i class="fab fa-facebook-f fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="#" target="_blank"><i class="fab fa-instagram fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="#" target="_blank"><i class="fab fa-twitter fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="#" target="_blank"><i class="fab fa-discord fa-sm fa-fw"></i></a>
+                    <a class="text-light" href="#"><i class="fab fa-discord fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="#"><i class="fab fa-instagram fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="#"><i class="fab fa-twitter fa-sm fa-fw me-2"></i></a>
                 </div>
             </div>
         </div>
@@ -41,7 +38,7 @@
     <!-- Close Top Nav -->
 
     <!-- Header -->
-    <nav class="navbar navbar-expand-lg navbar-light shadow">
+    <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top bg-white">
         <div class="container d-flex justify-content-between align-items-center">
 
             <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
@@ -55,39 +52,24 @@
             <div class="align-self-center collapse navbar-collapse flex-fill  d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
                 <div class="flex-fill">
                     <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="about.html">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="shop.html">Shop</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="contact.html">Contact</a>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#">NEW</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">BEST</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="shop.html">SHOP</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">LEGACY</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">COMMUNITY</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Q&A</a></li>
                     </ul>
                 </div>
                 <div class="navbar align-self-center d-flex">
-                    <div class="d-lg-none flex-sm-fill mt-3 mb-4 col-7 col-sm-auto pr-3">
-                        <div class="input-group">
-                            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Search ...">
-                            <div class="input-group-text">
-                                <i class="fa fa-fw fa-search"></i>
-                            </div>
-                        </div>
-                    </div>
                     <a class="nav-icon d-none d-lg-inline" href="#" data-bs-toggle="modal" data-bs-target="#templatemo_search">
                         <i class="fa fa-fw fa-search text-dark mr-2"></i>
                     </a>
-                    <a class="nav-icon position-relative text-decoration-none" href="#">
+                    <a class="nav-icon position-relative text-decoration-none" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">
                         <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
-                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">3</span>
+                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill cart-counter-badge text-white">0</span>
                     </a>
                     <a class="nav-icon position-relative text-decoration-none" href="#">
                         <i class="fa fa-fw fa-user text-dark mr-3"></i>
-                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">+9</span>
                     </a>
                 </div>
             </div>
@@ -96,306 +78,126 @@
     </nav>
     <!-- Close Header -->
 
-    <!-- Modal -->
-    <div class="modal fade bg-dark" id="templatemo_search" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="w-100 pt-1 mb-5 text-right">
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+        <div class="offcanvas-header bg-dark">
+            <h5 class="offcanvas-title text-white" id="offcanvasCartLabel">YOUR GEAR</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cart-items-render" class="flex-grow-1 overflow-auto pr-2">
+                <!-- Cart items load here via cart.js -->
             </div>
-            <form action="" method="get" class="modal-content modal-body border-0 p-0" style="background: transparent;">
-                <div class="input-group mb-2">
-                    <input type="text" class="form-control bg-dark text-white border-secondary" id="inputModalSearch" name="q" placeholder="Search Champions, Agents, Merch...">
-                    <button type="submit" class="input-group-text bg-success text-light border-success">
-                        <i class="fa fa-fw fa-search text-white"></i>
-                    </button>
+            <div class="mt-auto border-top border-secondary pt-3">
+                <div class="d-flex justify-content-between mb-3">
+                    <h5 class="text-white">Total:</h5>
+                    <h5 class="text-success" id="cart-total-price">$0.00</h5>
                 </div>
-            </form>
+                <button class="btn btn-success w-100 py-3 font-weight-bold" onclick="alert('Proceeding to virtual checkout!')">GO TO CHECKOUT</button>
+            </div>
         </div>
     </div>
-
 
     <!-- Start Content -->
     <div class="container py-5">
         <div class="row">
 
             <div class="col-lg-3">
-                <h1 class="h2 pb-4 pt-2">Esports Teams</h1>
+                <h1 class="h2 pb-4 pt-2">Collections</h1>
                 <ul class="list-unstyled templatemo-accordion">
                     <li class="pb-3">
-                        <a class="collapsed d-flex justify-content-between h3 text-decoration-none" href="#">
-                            T1
-                            <i class="fa fa-fw fa-chevron-circle-down mt-1"></i>
+                        <a class="collapsed d-flex justify-content-between h3 text-decoration-none shop-filter-btn" href="#" data-filter="all">
+                            All Items
                         </a>
-                        <ul class="collapse show list-unstyled pl-3">
-                            <li><a class="text-decoration-none text-light" href="#">Jerseys</a></li>
-                            <li><a class="text-decoration-none text-light" href="#">Accessories</a></li>
-                            <li><a class="text-decoration-none text-light" href="#">Collectibles</a></li>
-                        </ul>
                     </li>
                     <li class="pb-3">
-                        <a class="collapsed d-flex justify-content-between h3 text-decoration-none" href="#">
-                            G2 Esports
-                            <i class="pull-right fa fa-fw fa-chevron-circle-down mt-1"></i>
+                        <a class="collapsed d-flex justify-content-between h3 text-decoration-none shop-filter-btn" href="#" data-filter="apparel">
+                            Apparel
                         </a>
-                        <ul id="collapseTwo" class="collapse list-unstyled pl-3">
-                            <li><a class="text-decoration-none text-light" href="#">Apparel</a></li>
-                            <li><a class="text-decoration-none text-light" href="#">Samurai Collection</a></li>
-                        </ul>
                     </li>
                     <li class="pb-3">
-                        <a class="collapsed d-flex justify-content-between h3 text-decoration-none" href="#">
-                            Gen.G
-                            <i class="pull-right fa fa-fw fa-chevron-circle-down mt-1"></i>
+                        <a class="collapsed d-flex justify-content-between h3 text-decoration-none shop-filter-btn" href="#" data-filter="collectibles">
+                            Collectibles
                         </a>
-                        <ul id="collapseThree" class="collapse list-unstyled pl-3">
-                            <li><a class="text-decoration-none text-light" href="#">Pro Kits</a></li>
-                            <li><a class="text-decoration-none text-light" href="#">Streetwear</a></li>
-                        </ul>
+                    </li>
+                    <li class="pb-3">
+                        <a class="collapsed d-flex justify-content-between h3 text-decoration-none shop-filter-btn" href="#" data-filter="hardware">
+                            Hardware
+                        </a>
                     </li>
                 </ul>
             </div>
 
             <div class="col-lg-9">
                 <div class="row">
-                    <div class="col-md-6">
-                        <ul class="list-inline shop-top-menu pb-3 pt-3">
-                            <li class="list-inline-item">
-                                <a class="h3 text-light text-decoration-none mr-3" href="#">All</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a class="h3 text-success text-decoration-none mr-3" href="#">Apparel</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a class="h3 text-light text-decoration-none" href="#">Hardware</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="col-md-6 pb-4 pt-3">
-                        <div class="d-flex">
-                            <select class="form-control bg-dark text-light border-secondary">
-                                <option>Featured</option>
-                                <option>Newest Arrivals</option>
-                                <option>Price: Low to High</option>
-                                <option>Price: High to Low</option>
-                            </select>
-                        </div>
+                    <div class="col-md-12">
+                        <h2 id="current-filter-title" class="text-white mb-4">All Items</h2>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-4">
+                <div class="row" id="product-grid">
+                    <!-- Products -->
+                    
+                    <!-- Hardware: Keyboard -->
+                    <div class="col-md-4 product-item filter-hardware">
+                        <div class="card mb-4 product-wap rounded-0">
+                            <div class="card rounded-0">
+                                <img class="card-img rounded-0 img-fluid" src="assets/img/hardware_keyboard_t1_1775083676751.png">
+                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
+                                    <ul class="list-unstyled">
+                                        <li><button class="btn btn-success text-white add-to-cart-btn" 
+                                            data-id="t1-keyboard" data-name="T1 Elite Keyboard" data-price="189.99" data-img="assets/img/hardware_keyboard_t1_1775083676751.png">
+                                            <i class="fas fa-cart-plus"></i></button></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <a href="#" class="h3 text-decoration-none text-white">T1 Elite Keyboard</a>
+                                <p class="text-center mb-0 text-success fw-bold mt-2">$189.99</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apparel: Jersey -->
+                    <div class="col-md-4 product-item filter-apparel">
                         <div class="card mb-4 product-wap rounded-0">
                             <div class="card rounded-0">
                                 <img class="card-img rounded-0 img-fluid" src="assets/img/t1_jersey_1775082319455.png">
                                 <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
                                     <ul class="list-unstyled">
-                                        <li><a class="btn btn-success text-white" href="shop-single.html"><i class="far fa-heart"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="far fa-eye"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="fas fa-cart-plus"></i></a></li>
+                                        <li><button class="btn btn-success text-white add-to-cart-btn" 
+                                            data-id="t1-jersey" data-name="T1 Worlds Jersey" data-price="89.99" data-img="assets/img/t1_jersey_1775082319455.png">
+                                            <i class="fas fa-cart-plus"></i></button></li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="card-body">
-                                <a href="shop-single.html" class="h3 text-decoration-none">T1 Worlds 2023 Pro Jersey</a>
-                                <ul class="w-100 list-unstyled d-flex justify-content-between mb-0 mt-2">
-                                    <li>S/M/L/XL</li>
-                                    <li class="pt-2">
-                                        <span class="product-color-dot color-dot-red float-left rounded-circle ml-1"></span>
-                                        <span class="product-color-dot color-dot-black float-left rounded-circle ml-1"></span>
-                                    </li>
-                                </ul>
-                                <ul class="list-unstyled d-flex justify-content-center mb-1">
-                                    <li>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                    </li>
-                                </ul>
-                                <p class="text-center mb-0 text-success fw-bold">$89.99</p>
+                                <a href="#" class="h3 text-decoration-none text-white">T1 Worlds 2023 Jersey</a>
+                                <p class="text-center mb-0 text-success fw-bold mt-2">$89.99</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
+
+                    <!-- Collectibles: Jett -->
+                    <div class="col-md-4 product-item filter-collectibles">
                         <div class="card mb-4 product-wap rounded-0">
                             <div class="card rounded-0">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/shop_02.jpg">
+                                <img class="card-img rounded-0 img-fluid" src="assets/img/jett_statue_1775082277949.png">
                                 <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
                                     <ul class="list-unstyled">
-                                        <li><a class="btn btn-success text-white" href="shop-single.html"><i class="far fa-heart"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="far fa-eye"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="fas fa-cart-plus"></i></a></li>
+                                        <li><button class="btn btn-success text-white add-to-cart-btn" 
+                                            data-id="jett-statue" data-name="Jett Statue" data-price="249.99" data-img="assets/img/jett_statue_1775082277949.png">
+                                            <i class="fas fa-cart-plus"></i></button></li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="card-body">
-                                <a href="shop-single.html" class="h3 text-decoration-none">G2 Samurai Hoodie</a>
-                                <ul class="w-100 list-unstyled d-flex justify-content-between mb-0 mt-2">
-                                    <li>M/L/XL</li>
-                                    <li class="pt-2">
-                                        <span class="product-color-dot color-dot-black float-left rounded-circle ml-1"></span>
-                                    </li>
-                                </ul>
-                                <ul class="list-unstyled d-flex justify-content-center mb-1">
-                                    <li>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-muted fa fa-star"></i>
-                                    </li>
-                                </ul>
-                                <p class="text-center mb-0 text-success fw-bold">$65.00</p>
+                                <a href="#" class="h3 text-decoration-none text-white">Jett Unlocked Statue</a>
+                                <p class="text-center mb-0 text-success fw-bold mt-2">$249.99</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="card mb-4 product-wap rounded-0">
-                            <div class="card rounded-0">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/shop_03.jpg">
-                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                                    <ul class="list-unstyled">
-                                        <li><a class="btn btn-success text-white" href="shop-single.html"><i class="far fa-heart"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="far fa-eye"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="fas fa-cart-plus"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <a href="shop-single.html" class="h3 text-decoration-none">Gen.G Tiger Jacket</a>
-                                <ul class="w-100 list-unstyled d-flex justify-content-between mb-0 mt-2">
-                                    <li>S/M/L/XL</li>
-                                    <li class="pt-2">
-                                        <span class="product-color-dot color-dot-black float-left rounded-circle ml-1"></span>
-                                        <span class="product-color-dot color-dot-light float-left rounded-circle ml-1"></span>
-                                    </li>
-                                </ul>
-                                <ul class="list-unstyled d-flex justify-content-center mb-1">
-                                    <li>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-muted fa fa-star"></i>
-                                    </li>
-                                </ul>
-                                <p class="text-center mb-0 text-success fw-bold">$120.00</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card mb-4 product-wap rounded-0">
-                            <div class="card rounded-0">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/shop_04.jpg">
-                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                                    <ul class="list-unstyled">
-                                        <li><a class="btn btn-success text-white" href="shop-single.html"><i class="far fa-heart"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="far fa-eye"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="fas fa-cart-plus"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <a href="shop-single.html" class="h3 text-decoration-none">G2 Pro Player Cap</a>
-                                <ul class="w-100 list-unstyled d-flex justify-content-between mb-0 mt-2">
-                                    <li>One Size</li>
-                                    <li class="pt-2">
-                                        <span class="product-color-dot color-dot-black float-left rounded-circle ml-1"></span>
-                                        <span class="product-color-dot color-dot-red float-left rounded-circle ml-1"></span>
-                                    </li>
-                                </ul>
-                                <ul class="list-unstyled d-flex justify-content-center mb-1">
-                                    <li>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-muted fa fa-star"></i>
-                                        <i class="text-muted fa fa-star"></i>
-                                    </li>
-                                </ul>
-                                <p class="text-center mb-0 text-success fw-bold">$29.99</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card mb-4 product-wap rounded-0">
-                            <div class="card rounded-0">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/shop_05.jpg">
-                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                                    <ul class="list-unstyled">
-                                        <li><a class="btn btn-success text-white" href="shop-single.html"><i class="far fa-heart"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="far fa-eye"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="fas fa-cart-plus"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <a href="shop-single.html" class="h3 text-decoration-none">T1 Faker Limited Mousepad</a>
-                                <ul class="w-100 list-unstyled d-flex justify-content-between mb-0 mt-2">
-                                    <li>Large</li>
-                                    <li class="pt-2">
-                                        <span class="product-color-dot color-dot-black float-left rounded-circle ml-1"></span>
-                                    </li>
-                                </ul>
-                                <ul class="list-unstyled d-flex justify-content-center mb-1">
-                                    <li>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                    </li>
-                                </ul>
-                                <p class="text-center mb-0 text-success fw-bold">$35.00</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card mb-4 product-wap rounded-0">
-                            <div class="card rounded-0">
-                                <img class="card-img rounded-0 img-fluid" src="assets/img/shop_06.jpg">
-                                <div class="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                                    <ul class="list-unstyled">
-                                        <li><a class="btn btn-success text-white" href="shop-single.html"><i class="far fa-heart"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="far fa-eye"></i></a></li>
-                                        <li><a class="btn btn-success text-white mt-2" href="shop-single.html"><i class="fas fa-cart-plus"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <a href="shop-single.html" class="h3 text-decoration-none">Gen.G Official Pants</a>
-                                <ul class="w-100 list-unstyled d-flex justify-content-between mb-0 mt-2">
-                                    <li>M/L/XL</li>
-                                    <li class="pt-2">
-                                        <span class="product-color-dot color-dot-black float-left rounded-circle ml-1"></span>
-                                    </li>
-                                </ul>
-                                <ul class="list-unstyled d-flex justify-content-center mb-1">
-                                    <li>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-warning fa fa-star"></i>
-                                        <i class="text-muted fa fa-star"></i>
-                                    </li>
-                                </ul>
-                                <p class="text-center mb-0 text-success fw-bold">$55.00</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <ul class="pagination pagination-lg justify-content-end">
-                        <li class="page-item disabled">
-                            <a class="page-link active rounded-0 mr-3 shadow-sm border-top-0 border-left-0 bg-success text-light border-0" href="#" tabindex="-1">1</a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link rounded-0 mr-3 shadow-sm border-top-0 border-left-0 text-light bg-dark" href="#">2</a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link rounded-0 shadow-sm border-top-0 border-left-0 text-light bg-dark" href="#">3</a>
-                        </li>
-                    </ul>
+
+                    <!-- Add more products as needed -->
                 </div>
             </div>
 
@@ -403,106 +205,38 @@
     </div>
     <!-- End Content -->
 
-    <!-- Start Footer -->
-    <footer class="bg-dark" id="tempaltemo_footer">
-        <div class="container">
-            <div class="row">
-
-                <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-success border-bottom pb-3 border-light logo">FWeb2 Store</h2>
-                    <ul class="list-unstyled text-light footer-link-list">
-                        <li>
-                            <i class="fas fa-map-marker-alt fa-fw"></i>
-                            123 Summoner's Rift Lane
-                        </li>
-                        <li>
-                            <i class="fa fa-phone fa-fw"></i>
-                            <a class="text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
-                        </li>
-                        <li>
-                            <i class="fa fa-envelope fa-fw"></i>
-                            <a class="text-decoration-none" href="mailto:support@fweb2.com">support@fweb2.com</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-light border-bottom pb-3 border-light">Merchandise</h2>
-                    <ul class="list-unstyled text-light footer-link-list">
-                        <li><a class="text-decoration-none" href="#">T1 Official Apparel</a></li>
-                        <li><a class="text-decoration-none" href="#">G2 Esports Gear</a></li>
-                        <li><a class="text-decoration-none" href="#">Gen.G Collections</a></li>
-                        <li><a class="text-decoration-none" href="#">League of Legends Figures</a></li>
-                        <li><a class="text-decoration-none" href="#">Valorant Statues</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-light border-bottom pb-3 border-light">Info</h2>
-                    <ul class="list-unstyled text-light footer-link-list">
-                        <li><a class="text-decoration-none" href="#">Home</a></li>
-                        <li><a class="text-decoration-none" href="#">About Us</a></li>
-                        <li><a class="text-decoration-none" href="#">Shipping & Returns</a></li>
-                        <li><a class="text-decoration-none" href="#">FAQs</a></li>
-                        <li><a class="text-decoration-none" href="#">Contact</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="row text-light mb-4">
-                <div class="col-12 mb-3">
-                    <div class="w-100 my-3 border-top border-light"></div>
-                </div>
-                <div class="col-auto me-auto">
-                    <ul class="list-inline text-left footer-icons">
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-instagram fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-twitter fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-discord fa-lg fa-fw"></i></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-auto">
-                    <label class="sr-only" for="subscribeEmail">Email address</label>
-                    <div class="input-group mb-2">
-                        <input type="text" class="form-control bg-dark border-light text-light" id="subscribeEmail" placeholder="Email address">
-                        <div class="input-group-text btn-success text-light">Subscribe</div>
-                    </div>
-                </div>
-            </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 mt-5">
+        <div class="container text-center pb-4">
+            <h2 class="h2 text-success logo mb-4">FWeb2</h2>
+            <p class="mb-0 text-muted">&copy; 2024 FWeb2 Esports Apparel & Hardware. All Rights Reserved.</p>
         </div>
-
-        <div class="w-100 bg-black py-3">
-            <div class="container">
-                <div class="row pt-2">
-                    <div class="col-12">
-                        <p class="text-left text-light mb-0">
-                            Copyright &copy; 2024 FWeb2 Store 
-                            | Designed for Riot Games & Esports Fans
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </footer>
-    <!-- End Footer -->
 
-    <!-- Start Script -->
+    <!-- Scripts -->
     <script src="assets/js/jquery-1.11.0.min.js"></script>
-    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/templatemo.js"></script>
-    <script src="assets/js/custom.js"></script>
-    <!-- End Script -->
-</body>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        // Shop Filtering Logic
+        document.querySelectorAll('.shop-filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const filter = btn.getAttribute('data-filter');
+                const products = document.querySelectorAll('.product-item');
+                const title = document.getElementById('current-filter-title');
 
+                title.innerText = btn.innerText;
+
+                products.forEach(p => {
+                    if (filter === 'all' || p.classList.contains('filter-' + filter)) {
+                        p.style.display = 'block';
+                    } else {
+                        p.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
 </html>

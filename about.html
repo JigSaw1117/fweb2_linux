@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>FWeb2 - About Esports & Our Store</title>
+    <title>FWeb2 - Community & Esports</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -26,14 +26,6 @@
                 <div>
                     <i class="fa fa-envelope mx-2"></i>
                     <a class="navbar-sm-brand text-light text-decoration-none" href="mailto:support@fweb2.com">support@fweb2.com</a>
-                    <i class="fa fa-phone mx-2"></i>
-                    <a class="navbar-sm-brand text-light text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
-                </div>
-                <div>
-                    <a class="text-light" href="#" target="_blank" rel="sponsored"><i class="fab fa-facebook-f fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="#" target="_blank"><i class="fab fa-instagram fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="#" target="_blank"><i class="fab fa-twitter fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="#" target="_blank"><i class="fab fa-discord fa-sm fa-fw"></i></a>
                 </div>
             </div>
         </div>
@@ -41,7 +33,7 @@
     <!-- Close Top Nav -->
 
     <!-- Header -->
-    <nav class="navbar navbar-expand-lg navbar-light shadow">
+    <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top bg-white">
         <div class="container d-flex justify-content-between align-items-center">
 
             <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
@@ -55,39 +47,18 @@
             <div class="align-self-center collapse navbar-collapse flex-fill  d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
                 <div class="flex-fill">
                     <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="about.html">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="shop.html">Shop</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="contact.html">Contact</a>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#">NEW</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">BEST</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">SHOP</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">LEGACY</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="about.html">COMMUNITY</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Q&A</a></li>
                     </ul>
                 </div>
                 <div class="navbar align-self-center d-flex">
-                    <div class="d-lg-none flex-sm-fill mt-3 mb-4 col-7 col-sm-auto pr-3">
-                        <div class="input-group">
-                            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Search ...">
-                            <div class="input-group-text">
-                                <i class="fa fa-fw fa-search"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <a class="nav-icon d-none d-lg-inline" href="#" data-bs-toggle="modal" data-bs-target="#templatemo_search">
-                        <i class="fa fa-fw fa-search text-dark mr-2"></i>
-                    </a>
-                    <a class="nav-icon position-relative text-decoration-none" href="#">
+                    <a class="nav-icon position-relative text-decoration-none" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">
                         <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
-                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">3</span>
-                    </a>
-                    <a class="nav-icon position-relative text-decoration-none" href="#">
-                        <i class="fa fa-fw fa-user text-dark mr-3"></i>
-                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">+9</span>
+                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill cart-counter-badge text-white">0</span>
                     </a>
                 </div>
             </div>
@@ -96,186 +67,52 @@
     </nav>
     <!-- Close Header -->
 
-    <!-- Modal -->
-    <div class="modal fade bg-dark" id="templatemo_search" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="w-100 pt-1 mb-5 text-right">
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+        <div class="offcanvas-header bg-dark">
+            <h5 class="offcanvas-title text-white" id="offcanvasCartLabel">YOUR GEAR</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cart-items-render" class="flex-grow-1 overflow-auto pr-2">
+                <!-- Cart items load here -->
             </div>
-            <form action="" method="get" class="modal-content modal-body border-0 p-0" style="background: transparent;">
-                <div class="input-group mb-2">
-                    <input type="text" class="form-control bg-dark text-white border-secondary" id="inputModalSearch" name="q" placeholder="Search Champions, Agents, Merch...">
-                    <button type="submit" class="input-group-text bg-success text-light border-success">
-                        <i class="fa fa-fw fa-search text-white"></i>
-                    </button>
+            <div class="mt-auto border-top border-secondary pt-3">
+                <div class="d-flex justify-content-between mb-3">
+                    <h5 class="text-white">Total:</h5>
+                    <h5 class="text-success" id="cart-total-price">$0.00</h5>
                 </div>
-            </form>
+                <button class="btn btn-success w-100 py-3 font-weight-bold" onclick="alert('Proceeding to virtual checkout!')">GO TO CHECKOUT</button>
+            </div>
         </div>
     </div>
-
 
     <section class="bg-success py-5">
         <div class="container">
             <div class="row align-items-center py-5">
                 <div class="col-md-8 text-white">
-                    <h1>About Esports & FWeb2</h1>
+                    <h1>COMMUNITY & ESPORTS</h1>
                     <p>
-                        Welcome to FWeb2, your ultimate destination for premium esports merchandise. Esports has evolved from small local tournaments to massive global spectacles filling stadiums worldwide. We believe that the gear you wear should reflect the passion you feel.
+                        FWeb2 is more than a store. It is a gathering place for fans of the LCK, VCT, and beyond. We are committed to fostering the competitive spirit by providing authentic gear for world champions.
                         <br><br>
-                        We specialize in authentic, high-quality merchandise from legendary teams including <b>T1</b>, the absolute kings of League of Legends; <b>G2 Esports</b>, the European titans known for their dynamic playstyles; and <b>Gen.G</b>, the relentless powerhouse from the LCK. Connect with the culture and rep your favorite teams.
+                        Join our Discord and participate in exclusive community events, watch parties, and limited-run merch drops.
                     </p>
                 </div>
-                <div class="col-md-4">
-                    <img src="assets/img/about-hero.svg" alt="About Hero">
-                </div>
             </div>
         </div>
     </section>
-    <!-- Close Banner -->
 
-    <!-- Start Section -->
-    <section class="container py-5">
-        <div class="row text-center pt-5 pb-3">
-            <div class="col-lg-6 m-auto">
-                <h1 class="h1">Our Commitment</h1>
-                <p>
-                    We deliver the best experience to fans across the globe.
-                </p>
-            </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 mt-5">
+        <div class="container text-center pb-4">
+            <h2 class="h2 text-success logo mb-4">FWeb2</h2>
+            <p class="mb-0 text-muted">&copy; 2024 FWeb2 Esports Apparel & Hardware. All Rights Reserved.</p>
         </div>
-        <div class="row">
-
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fa fa-globe fa-lg"></i></div>
-                    <h2 class="h5 mt-4 text-center">Global Shipping</h2>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fas fa-check-circle"></i></div>
-                    <h2 class="h5 mt-4 text-center">Authentic Gear</h2>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fa fa-fire"></i></div>
-                    <h2 class="h5 mt-4 text-center">Limited Drops</h2>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fa fa-headset"></i></div>
-                    <h2 class="h5 mt-4 text-center">24/7 Fan Support</h2>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- End Section -->
-
-    <!-- Start Footer -->
-    <footer class="bg-dark" id="tempaltemo_footer">
-        <div class="container">
-            <div class="row">
-
-                <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-success border-bottom pb-3 border-light logo">FWeb2 Store</h2>
-                    <ul class="list-unstyled text-light footer-link-list">
-                        <li>
-                            <i class="fas fa-map-marker-alt fa-fw"></i>
-                            123 Summoner's Rift Lane
-                        </li>
-                        <li>
-                            <i class="fa fa-phone fa-fw"></i>
-                            <a class="text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
-                        </li>
-                        <li>
-                            <i class="fa fa-envelope fa-fw"></i>
-                            <a class="text-decoration-none" href="mailto:support@fweb2.com">support@fweb2.com</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-light border-bottom pb-3 border-light">Merchandise</h2>
-                    <ul class="list-unstyled text-light footer-link-list">
-                        <li><a class="text-decoration-none" href="#">T1 Official Apparel</a></li>
-                        <li><a class="text-decoration-none" href="#">G2 Esports Gear</a></li>
-                        <li><a class="text-decoration-none" href="#">Gen.G Collections</a></li>
-                        <li><a class="text-decoration-none" href="#">League of Legends Figures</a></li>
-                        <li><a class="text-decoration-none" href="#">Valorant Statues</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-light border-bottom pb-3 border-light">Info</h2>
-                    <ul class="list-unstyled text-light footer-link-list">
-                        <li><a class="text-decoration-none" href="#">Home</a></li>
-                        <li><a class="text-decoration-none" href="#">About Us</a></li>
-                        <li><a class="text-decoration-none" href="#">Shipping & Returns</a></li>
-                        <li><a class="text-decoration-none" href="#">FAQs</a></li>
-                        <li><a class="text-decoration-none" href="#">Contact</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="row text-light mb-4">
-                <div class="col-12 mb-3">
-                    <div class="w-100 my-3 border-top border-light"></div>
-                </div>
-                <div class="col-auto me-auto">
-                    <ul class="list-inline text-left footer-icons">
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-instagram fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-twitter fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="#"><i class="fab fa-discord fa-lg fa-fw"></i></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-auto">
-                    <label class="sr-only" for="subscribeEmail">Email address</label>
-                    <div class="input-group mb-2">
-                        <input type="text" class="form-control bg-dark border-light text-light" id="subscribeEmail" placeholder="Email address">
-                        <div class="input-group-text btn-success text-light">Subscribe</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="w-100 bg-black py-3">
-            <div class="container">
-                <div class="row pt-2">
-                    <div class="col-12">
-                        <p class="text-left text-light mb-0">
-                            Copyright &copy; 2024 FWeb2 Store 
-                            | Designed for Riot Games & Esports Fans
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </footer>
-    <!-- End Footer -->
 
-    <!-- Start Script -->
+    <!-- Scripts -->
     <script src="assets/js/jquery-1.11.0.min.js"></script>
-    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/templatemo.js"></script>
-    <script src="assets/js/custom.js"></script>
-    <!-- End Script -->
+    <script src="assets/js/cart.js"></script>
 </body>
-
 </html>
