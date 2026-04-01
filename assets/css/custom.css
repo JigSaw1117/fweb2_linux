@@ -347,7 +347,8 @@ footer a.text-decoration-none:hover {
 .shop-rgb-bg {
   position: relative;
   background: #0f1011;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .shop-rgb-bg::before {
   content: '';
