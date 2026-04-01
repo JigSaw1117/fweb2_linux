@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>FWeb2 - Official Esports Store</title>
+    <title>FWeb2 - Professional Esports Hub</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -18,25 +18,12 @@
     <link rel="stylesheet" href="assets/css/fontawesome.min.css">
 </head>
 
-<body>
-    <!-- Start Top Nav -->
-    <nav class="navbar navbar-expand-lg bg-dark navbar-light d-none d-lg-block" id="templatemo_nav_top">
-        <div class="container text-light">
-            <div class="w-100 d-flex justify-content-between">
-                <div>
-                    <i class="fa fa-envelope mx-2"></i>
-                    <a class="navbar-sm-brand text-light text-decoration-none" href="mailto:support@fweb2.com">support@fweb2.com</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-    <!-- Close Top Nav -->
-
+<body class="bg-dark text-white">
     <!-- Header -->
-    <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top bg-white">
+    <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
         <div class="container d-flex justify-content-between align-items-center">
 
-            <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
+            <a class="navbar-brand text-success logo h1 align-self-center glitch-title mb-0" data-text="FWeb2" href="index.html">
                 FWeb2
             </a>
 
@@ -46,85 +33,85 @@
 
             <div class="align-self-center collapse navbar-collapse flex-fill  d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
                 <div class="flex-fill">
-                    <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
-                        <li class="nav-item"><a class="nav-link" href="shop.html?filter=new">NEW</a></li>
-                        <li class="nav-item"><a class="nav-link" href="shop.html?filter=best">BEST</a></li>
+                    <ul class="nav navbar-nav d-flex justify-content-center mx-lg-auto">
                         <li class="nav-item"><a class="nav-link active" href="shop.html">SHOP</a></li>
                         <li class="nav-item"><a class="nav-link" href="shop.html?filter=legacy">LEGACY</a></li>
                         <li class="nav-item"><a class="nav-link" href="about.html">COMMUNITY</a></li>
                         <li class="nav-item"><a class="nav-link" href="contact.html">Q&A</a></li>
                     </ul>
                 </div>
-                <div class="navbar align-self-center d-flex">
-                    <a class="nav-icon position-relative text-decoration-none" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">
-                        <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
+                <div class="navbar align-self-center d-flex position-relative">
+                    <!-- Dropdown Cart Trigger -->
+                    <a class="nav-icon position-relative text-decoration-none" href="#" id="cartTrigger">
+                        <i class="fa fa-fw fa-cart-arrow-down text-light mr-1"></i>
                         <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill cart-counter-badge text-white">0</span>
                     </a>
+                    
+                    <!-- Floating Cart Dropdown Container -->
+                    <div class="cart-dropdown shadow-lg rounded-3" id="cartDropdown" style="margin-top: 15px;">
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom border-secondary">
+                            <h5 class="mb-0 text-white font-weight-bold">YOUR GEAR</h5>
+                        </div>
+                        <div id="cart-items-render">
+                            <!-- Items appear here -->
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-white">TOTAL:</span>
+                                <span class="text-success font-weight-bold" id="cart-total-price">$0.00</span>
+                            </div>
+                            <button class="btn btn-success w-100 py-3 font-weight-bold shadow-sm" onclick="alert('Virtual checkout ready!')">GO TO CHECKOUT</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
         </div>
     </nav>
 
-    <!-- Cart Offcanvas Overlay -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
-        <div class="offcanvas-header bg-dark">
-            <h5 class="offcanvas-title text-white" id="offcanvasCartLabel">YOUR GEAR</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body d-flex flex-column" id="cart-drawer-body">
-            <div id="cart-items-render" class="flex-grow-1 overflow-auto pr-2">
-                <!-- Cart items -->
-            </div>
-            <div class="mt-auto border-top border-secondary pt-3">
-                <div class="d-flex justify-content-between mb-3">
-                    <h5 class="text-white">Total:</h5>
-                    <h5 class="text-success" id="cart-total-price">$0.00</h5>
-                </div>
-                <button class="btn btn-success w-100 py-3 font-weight-bold" onclick="alert('Proceeding to virtual checkout!')">GO TO CHECKOUT</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Banner Hero -->
-    <div id="template-mo-zay-hero-carousel" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <div class="container">
-                    <div class="row p-5">
-                        <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
-                            <img class="img-fluid" src="./assets/img/t1_lol_banner_1775082235638.png" alt="T1 Banner">
-                        </div>
-                        <div class="col-lg-6 mb-0 d-flex align-items-center">
-                            <div class="text-align-left align-self-center">
-                                <h1 class="h1 text-success"><b>T1</b> CHAMPIONS</h1>
-                                <h3 class="h2">LEGACY CONTINUES</h3>
-                                <p>Official world championship gear now available.</p>
-                                <a href="shop.html" class="btn btn-success px-5 py-3 mt-3">SHOP NOW</a>
-                            </div>
-                        </div>
-                    </div>
+    <!-- Animated Banner Hero -->
+    <div class="hero-video-container">
+        <!-- Animated Placeholder (Simulating Video Background) -->
+        <img src="assets/img/riot_merch_banner_1775082262415.png" class="hero-animate-bg">
+        <div class="container position-relative h-100 d-flex align-items-center" style="z-index: 2;">
+            <div class="row w-100">
+                <div class="col-lg-6 mb-0" data-aos="fade-right">
+                    <h1 class="display-1 text-success font-weight-bold mb-3">T1 2025</h1>
+                    <h3 class="h2 text-white mb-4">LEGACY CONTINUES</h3>
+                    <p class="h5 text-muted mb-5">Command the rift with the official world championship collection.</p>
+                    <a href="shop.html" class="btn btn-success px-5 py-3 shadow-lg">SHOP COLLECTION</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Lookbook -->
-    <section class="lookbook-section">
-        <div class="container text-center">
-            <h2 class="lookbook-title">LOOKBOOK 2024</h2>
+    <!-- Lookbook Section -->
+    <section class="lookbook-section" style="background-color: #f8f9fa;">
+        <div class="container text-center py-5">
+            <h2 class="lookbook-title mb-5" data-aos="zoom-in">LOOKBOOK DROPS</h2>
             <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="lookbook-card shadow">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="lookbook-card shadow-lg">
                         <img src="./assets/img/t1_jersey_1775082319455.png">
+                        <div class="lookbook-overlay">
+                            <h4 class="mb-0">CHAMPION JERSEY</h4>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4 mb-4 text-center d-flex align-items-center justify-content-center">
-                    <h1 class="text-dark font-weight-bold" style="font-size: 4rem;">T1<br>STYLE</h1>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="lookbook-card shadow">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="lookbook-card shadow-lg">
                         <img src="./assets/img/jett_statue_1775082277949.png">
+                        <div class="lookbook-overlay">
+                            <h4 class="mb-0">JETT UNLOCKED</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="lookbook-card shadow-lg">
+                        <img src="./assets/img/hardware_keyboard_t1_1775083676751.png">
+                        <div class="lookbook-overlay">
+                            <h4 class="mb-0">PRO HARDWARE</h4>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -132,38 +119,42 @@
     </section>
 
     <!-- Best Sellers -->
-    <section class="bg-light py-5">
+    <section class="bg-dark py-5">
         <div class="container">
-            <div class="row text-center mb-5">
+            <div class="row text-center mb-5" data-aos="fade-up">
                 <div class="col-lg-12">
-                    <h1 class="h1">BEST SELLERS</h1>
+                    <h1 class="h1 mb-4">ESPORTS BEST SELLERS</h1>
+                    <div class="mx-auto" style="width: 100px; height: 5px; background: var(--t1-red);"></div>
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 shadow border-0">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100 border-0 shadow-lg">
                         <img src="./assets/img/hardware_keyboard_t1_1775083676751.png" class="card-img-top">
-                        <div class="card-body">
-                            <h3 class="h2">T1 Elite Keyboard</h3>
-                            <button class="btn btn-success w-100 add-to-cart-btn" data-id="t1-keyboard" data-name="T1 Keyboard" data-price="189.99" data-img="assets/img/hardware_keyboard_t1_1775083676751.png">ADD TO CART</button>
+                        <div class="card-body p-4 text-center">
+                            <h3 class="h3 text-white">T1 Elite Keyboard</h3>
+                            <p class="text-success fw-bold h4 mb-4">$189.99</p>
+                            <button class="btn btn-success w-100 add-to-cart-btn py-3" data-id="t1-keyboard" data-name="T1 Keyboard" data-price="189.99" data-img="assets/img/hardware_keyboard_t1_1775083676751.png">ADD TO GEAR</button>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 shadow border-0">
-                        <img src="./assets/img/t1_jersey_1775082319455.png" class="card-img-top">
-                        <div class="card-body">
-                            <h3 class="h2">T1 2023 Jersey</h3>
-                            <button class="btn btn-success w-100 add-to-cart-btn" data-id="t1-jersey" data-name="T1 Jersey" data-price="89.99" data-img="assets/img/t1_jersey_1775082319455.png">ADD TO CART</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 shadow border-0">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card h-100 border-0 shadow-lg">
                         <img src="./assets/img/ahri_t1_figurine_1775082299969.png" class="card-img-top">
-                        <div class="card-body">
-                            <h3 class="h2">Ahri Figurines</h3>
-                            <button class="btn btn-success w-100 add-to-cart-btn" data-id="ahri-figurine" data-name="Ahri Figurine" data-price="329.00" data-img="assets/img/ahri_t1_figurine_1775082299969.png">ADD TO CART</button>
+                        <div class="card-body p-4 text-center">
+                            <h3 class="h3 text-white">Ahri Limited Figurine</h3>
+                            <p class="text-success fw-bold h4 mb-4">$329.00</p>
+                            <button class="btn btn-success w-100 add-to-cart-btn py-3" data-id="ahri-figurine" data-name="Ahri T1" data-price="329.00" data-img="assets/img/ahri_t1_figurine_1775082299969.png">ADD TO GEAR</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="card h-100 border-0 shadow-lg">
+                        <img src="./assets/img/t1_jersey_1775082319455.png" class="card-img-top">
+                        <div class="card-body p-4 text-center">
+                            <h3 class="h3 text-white">T1 2023 Worlds Jersey</h3>
+                            <p class="text-success fw-bold h4 mb-4">$89.99</p>
+                            <button class="btn btn-success w-100 add-to-cart-btn py-3" data-id="t1-jersey" data-name="T1 Jersey" data-price="89.99" data-img="assets/img/t1_jersey_1775082319455.png">ADD TO GEAR</button>
                         </div>
                     </div>
                 </div>
@@ -172,9 +163,10 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white pt-5">
-        <div class="container text-center pb-4">
-            <p class="mb-0 text-muted">&copy; 2024 FWeb2 Esports Apparel & Hardware.</p>
+    <footer class="bg-black text-white pt-5 mt-5">
+        <div class="container text-center pb-5">
+            <h2 class="glitch-title logo mb-4" data-text="FWeb2">FWeb2</h2>
+            <p class="text-muted small">&copy; 2024 FWeb2 Official Esports Retailer. Part of the Legacy.</p>
         </div>
     </footer>
 

@@ -125,31 +125,101 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   transform: scale(1.05);
 }
 
-/* Shopping Cart Offcanvas */
-.offcanvas-end {
-  width: 400px !important;
-  background: rgba(15, 16, 17, 0.85) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-left: 1px solid rgba(227, 0, 43, 0.3) !important;
-  color: #fff;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+/* Floating Header Improvements */
+.navbar.shadow {
+  background-color: rgba(26, 28, 30, 0.95) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 }
-.offcanvas-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+/* Floating Cart Dropdown (Replaces Offcanvas) */
+.cart-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 380px;
+  background: rgba(15, 16, 17, 0.95);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(227, 0, 43, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(227, 0, 43, 0.2);
   padding: 1.5rem;
+  z-index: 1050;
+  display: none; /* Hidden by default */
+  transform-origin: top right;
+  animation: dropdownFadeIn 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
-.offcanvas-title {
-  color: #fff !important;
-  font-weight: 800;
-  letter-spacing: 2px;
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.cart-dropdown.show {
+  display: block;
+}
+
+/* Premium Animations (AOS Style) */
+[data-aos] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animated Glitch Titles */
+.glitch-title {
+  position: relative;
+  font-weight: 900;
   text-transform: uppercase;
+  color: #fff;
+  letter-spacing: 5px;
 }
-.cart-counter-badge {
-  font-size: 0.7rem;
-  padding: 0.3em 0.6em;
-  background-color: var(--t1-red) !important;
-  border: 2px solid white;
+.glitch-title::before, .glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0.8;
+}
+.glitch-title:hover::before {
+  animation: glitch 0.3s infinite;
+  color: var(--t1-red);
+  z-index: -1;
+}
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Video/Animated Background Hero */
+.hero-video-container {
+  position: relative;
+  overflow: hidden;
+  height: 80vh;
+  background-color: #000;
+}
+.hero-video-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at center, transparent, rgba(0,0,0,0.8));
+}
+.hero-animate-bg {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 110%; height: 110%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  filter: brightness(0.4) saturate(1.2);
+  animation: bgPulse 20s infinite alternate;
+}
+@keyframes bgPulse {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to { transform: translate(-50%, -50%) scale(1.1); }
 }
 
 /* Community Hub Styles */
