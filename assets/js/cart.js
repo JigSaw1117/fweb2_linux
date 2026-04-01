@@ -1,4 +1,4 @@
-// Enhanced Cart Implementation with Dropdown & Animations
+// Enhanced Cart Implementation with Dropdown, Animations & SweetAlert2 Checkout
 
 const CartDB = {
     getItems: function() {
@@ -22,6 +22,22 @@ const CartDB = {
         // Show dropdown temporarily on add
         this.toggleDropdown(true);
         setTimeout(() => this.toggleDropdown(false), 3000);
+
+        // Subtle Toast alert for added item
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: 'Added to Gear!',
+                text: `${product.name} ready for action.`,
+                icon: 'success',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 2000,
+                background: '#1a1c1e',
+                color: '#fff',
+                iconColor: '#e3002b'
+            });
+        }
     },
     removeItem: function(id) {
         let items = this.getItems();
@@ -37,6 +53,53 @@ const CartDB = {
             } else {
                 dropdown.classList.toggle('show');
             }
+        }
+    },
+    checkout: function() {
+        const items = this.getItems();
+        if (items.length === 0) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Empty Arsenal',
+                    text: 'Add some gear before heading to the frontlines.',
+                    icon: 'warning',
+                    background: '#1a1c1e',
+                    color: '#fff',
+                    confirmButtonColor: '#e3002b'
+                });
+            }
+            return;
+        }
+
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: 'DEPLOYING GEAR?',
+                text: "Proceed to final equipment acquisition.",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e3002b',
+                cancelButtonColor: '#333',
+                confirmButtonText: 'YES, ACQUIRE!',
+                background: '#1a1c1e',
+                color: '#fff'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Success Alert
+                    Swal.fire({
+                        title: 'MISSION SUCCESS',
+                        text: 'Your FWeb2 pro gear is on its way!',
+                        icon: 'success',
+                        background: '#1a1c1e',
+                        color: '#fff',
+                        confirmButtonColor: '#e3002b'
+                    });
+                    
+                    // Clear Cart
+                    this.saveItems([]);
+                    this.updateUI();
+                    this.toggleDropdown(false);
+                }
+            });
         }
     },
     updateUI: function() {
@@ -59,15 +122,15 @@ const CartDB = {
             let total = 0;
             
             if (items.length === 0) {
-                renderContainer.innerHTML = '<p class="text-center text-muted my-3">Your cart is empty.</p>';
+                renderContainer.innerHTML = '<p class="text-center text-muted my-4">Inventory Empty</p>';
             } else {
                 items.forEach(item => {
                     total += item.price * item.quantity;
                     renderContainer.innerHTML += `
                         <div class="d-flex align-items-center mb-3 pb-3 border-bottom border-secondary animate-in">
-                            <img src="${item.img}" style="width: 50px; height: 50px; object-fit: cover;" class="rounded mr-3">
+                            <img src="${item.img}" style="width: 50px; height: 50px; object-fit: cover;" class="rounded border border-secondary mr-3">
                             <div class="flex-grow-1">
-                                <h6 class="mb-0 text-white small">${item.name}</h6>
+                                <h6 class="mb-0 text-white small font-weight-bold">${item.name}</h6>
                                 <small class="text-muted">$${item.price.toFixed(2)} x ${item.quantity}</small>
                             </div>
                             <div class="text-right">
@@ -127,6 +190,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 img: btn.getAttribute('data-img')
             };
             CartDB.addItem(product);
+        }
+    });
+
+    // Handle Checkout Button
+    document.body.addEventListener('click', (e) => {
+        const btn = e.target.closest('#checkoutBtn');
+        if (btn) {
+            e.preventDefault();
+            CartDB.checkout();
         }
     });
 
