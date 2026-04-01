@@ -126,22 +126,74 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 }
 
 /* Shopping Cart Offcanvas */
-.offcanvas {
-  background-color: var(--bs-dark);
-  border-left: 1px solid #333;
+.offcanvas-end {
+  width: 400px !important;
+  background: rgba(15, 16, 17, 0.85) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(227, 0, 43, 0.3) !important;
+  color: #fff;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 .offcanvas-header {
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
 }
 .offcanvas-title {
   color: #fff !important;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 .cart-counter-badge {
-  font-size: 0.65rem;
-  padding: 0.25em 0.5em;
+  font-size: 0.7rem;
+  padding: 0.3em 0.6em;
   background-color: var(--t1-red) !important;
+  border: 2px solid white;
+}
+
+/* Community Hub Styles */
+.community-header {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../img/riot_merch_banner_1775082262415.png');
+  background-size: cover;
+  background-position: center;
+  padding: 120px 0;
+  text-align: center;
+}
+.hub-card {
+  background: #1a1c1e;
+  border: 1px solid #333;
+  transition: border-color 0.3s ease;
+  height: 100%;
+}
+.hub-card:hover {
+  border-color: var(--t1-red);
+}
+.hub-news-tag {
+  font-size: 0.75rem;
+  background: var(--t1-red);
+  color: #fff;
+  padding: 3px 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.discord-cta {
+  background: #5865F2;
+  border: none;
+  border-radius: 4px;
+  padding: 15px 30px;
+  font-weight: 800;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+.discord-cta:hover {
+  background: #4752c4;
+}
+.event-date {
+  color: var(--t1-red);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 /* Lookbook Section (T1 Inspired) */

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>FWeb2 - Community & Esports</title>
+    <title>FWeb2 - Community Hub</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -18,20 +18,7 @@
     <link rel="stylesheet" href="assets/css/fontawesome.min.css">
 </head>
 
-<body>
-    <!-- Start Top Nav -->
-    <nav class="navbar navbar-expand-lg bg-dark navbar-light d-none d-lg-block" id="templatemo_nav_top">
-        <div class="container text-light">
-            <div class="w-100 d-flex justify-content-between">
-                <div>
-                    <i class="fa fa-envelope mx-2"></i>
-                    <a class="navbar-sm-brand text-light text-decoration-none" href="mailto:support@fweb2.com">support@fweb2.com</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-    <!-- Close Top Nav -->
-
+<body class="bg-dark">
     <!-- Header -->
     <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top bg-white">
         <div class="container d-flex justify-content-between align-items-center">
@@ -47,11 +34,11 @@
             <div class="align-self-center collapse navbar-collapse flex-fill  d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
                 <div class="flex-fill">
                     <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
-                        <li class="nav-item"><a class="nav-link" href="#">NEW</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">BEST</a></li>
-                        <li class="nav-item"><a class="nav-link" href="shop.html">SHOP</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">LEGACY</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="about.html">COMMUNITY</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html?filter=new">NEW</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html?filter=best">BEST</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="shop.html">SHOP</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html?filter=legacy">LEGACY</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">COMMUNITY</a></li>
                         <li class="nav-item"><a class="nav-link" href="contact.html">Q&A</a></li>
                     </ul>
                 </div>
@@ -65,9 +52,8 @@
 
         </div>
     </nav>
-    <!-- Close Header -->
 
-    <!-- Cart Offcanvas -->
+    <!-- Cart Offcanvas Overlay -->
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
         <div class="offcanvas-header bg-dark">
             <h5 class="offcanvas-title text-white" id="offcanvasCartLabel">YOUR GEAR</h5>
@@ -87,26 +73,85 @@
         </div>
     </div>
 
-    <section class="bg-success py-5">
-        <div class="container">
-            <div class="row align-items-center py-5">
-                <div class="col-md-8 text-white">
-                    <h1>COMMUNITY & ESPORTS</h1>
-                    <p>
-                        FWeb2 is more than a store. It is a gathering place for fans of the LCK, VCT, and beyond. We are committed to fostering the competitive spirit by providing authentic gear for world champions.
-                        <br><br>
-                        Join our Discord and participate in exclusive community events, watch parties, and limited-run merch drops.
-                    </p>
+    <!-- Hub Hero -->
+    <section class="community-header mb-5">
+        <div class="container py-5 text-shadow">
+            <h1 class="display-3 text-white font-weight-bold">COMMUNITY HUB</h1>
+            <p class="h4 text-success mb-5">Where Heroes Rise Together</p>
+        </div>
+    </section>
+
+    <!-- Latest News -->
+    <div class="container mb-5">
+        <div class="row text-center mb-4">
+            <div class="col-12"><h2 class="h1 text-white border-bottom pb-3">LATEST NEWS</h2></div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="hub-card p-4">
+                    <span class="hub-news-tag">E-sports</span>
+                    <h5 class="text-white mt-3">T1 Pre-Season Tour Confirmed</h5>
+                    <p class="text-muted small mt-2">The 2024 champions are heading to Europe for a special exhibition tour. Dates inside.</p>
                 </div>
             </div>
+            <div class="col-md-4 mb-4">
+                <div class="hub-card p-4">
+                    <span class="hub-news-tag">Drops</span>
+                    <h5 class="text-white mt-3">Legacy Collection: Last Chance</h5>
+                    <p class="text-muted small mt-2">Final call for the Jett Unlocked series. Once it's gone, it's legacy forever.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="hub-card p-4">
+                    <span class="hub-news-tag">Riot Games</span>
+                    <h5 class="text-white mt-3">Valorant 2.0 Skin Leak?</h5>
+                    <p class="text-muted small mt-2">Rumors of a mysterious collaboration with high-end designer brands are surfacing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Match Calendar -->
+    <div class="bg-light py-5 mb-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12"><h2 class="h1 text-dark text-center">UPCOMING MATCHES</h2></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center mb-4 bg-white p-4 shadow-sm border-left border-danger">
+                        <div class="event-date mr-4 px-3 border-right">APR<br>15</div>
+                        <div>
+                            <h4 class="mb-0">LCK Regular Season: T1 vs Gen.G</h4>
+                            <p class="text-muted mb-0">Riot Games Arena, Seoul | 18:00 KST</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4 bg-white p-4 shadow-sm border-left border-danger">
+                        <div class="event-date mr-4 px-3 border-right">MAY<br>02</div>
+                        <div>
+                            <h4 class="mb-0">Valorant Masters Madrid 2024</h4>
+                            <p class="text-muted mb-0">Madrid Arena | All Day Event</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discord CTA -->
+    <section class="container mb-5 py-5 text-center">
+        <div class="p-5" style="background: #23272A; border-radius: 12px; border: 2px solid #5865F2;">
+            <i class="fab fa-discord fa-4x text-white mb-4"></i>
+            <h2 class="h1 text-white mb-3">JOIN OUR DISCORD COMMUNITY</h2>
+            <p class="text-muted h5 mb-5">Get early access to drops, participar in tournaments and connect with local fans.</p>
+            <a href="#" class="discord-cta text-decoration-none shadow-lg">CONNECT NOW</a>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white pt-5 mt-5">
+    <footer class="bg-dark text-white pt-5">
         <div class="container text-center pb-4">
-            <h2 class="h2 text-success logo mb-4">FWeb2</h2>
-            <p class="mb-0 text-muted">&copy; 2024 FWeb2 Esports Apparel & Hardware. All Rights Reserved.</p>
+            <p class="mb-0 text-muted">&copy; 2024 FWeb2 Community Hub.</p>
         </div>
     </footer>
 
